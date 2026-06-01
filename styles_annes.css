@@ -1,0 +1,214 @@
+/* Variables de couleurs modernes */
+:root {
+    --primary: #4361ee;
+    --primary-light: #4895ef;
+    --success: #2ec4b6;
+    --danger: #e71d36;
+    --text-main: #2b2d42;
+    --text-light: #718096;
+    --bg-body: #f8f9fc;
+    --white: #ffffff;
+    --shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    line-height: 1.5;
+}
+
+.main-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+/* Header & Navigation */
+.header-section {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 12px 0;
+    background-color: var(--bg-body);
+}
+
+.main-title { font-size: 1.8rem; font-weight: 800; }
+
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--white);
+    color: var(--primary);
+    padding: 10px 18px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    box-shadow: var(--shadow);
+    transition: 0.3s;
+}
+
+.btn-back:hover { background: var(--primary); color: white; }
+
+/* Alertes */
+.alert {
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 500;
+}
+
+.alert-success { background: #e6fffa; color: #047481; border: 1px solid #b2f5ea; }
+.alert-error { background: #fff5f5; color: #c53030; border: 1px solid #feb2b2; }
+
+/* Cartes */
+.as-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: var(--shadow);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.icon-box {
+    padding: 10px;
+    background: #f1f5f9;
+    border-radius: 8px;
+    color: var(--text-light);
+}
+
+.color-primary { color: var(--primary); }
+
+.card-active { border-left: 6px solid var(--success); }
+
+/* Année Active */
+.active-year-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.year-info h3 { font-size: 1.5rem; margin-bottom: 5px; }
+
+.dates { color: var(--text-light); font-size: 0.95rem; }
+
+/* Formulaire */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+
+.form-group label { font-weight: 600; font-size: 0.85rem; color: var(--text-light); }
+
+.form-group input {
+    padding: 12px;
+    border: 2px solid #edf2f7;
+    border-radius: 10px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-group input:focus { border-color: var(--primary); }
+
+.form-actions { grid-column: 1 / -1; }
+
+/* Boutons */
+button {
+    cursor: pointer;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-ouvrir {
+    background: var(--primary);
+    color: white;
+    padding: 14px 25px;
+    border-radius: 10px;
+}
+
+.btn-ouvrir:hover { background: var(--primary-light); transform: translateY(-2px); }
+
+.btn-fermer {
+    background: transparent;
+    color: #999;
+    border: 1.5px solid var(--danger);
+    padding: 10px 20px;
+    border-radius: 10px;
+}
+
+.btn-fermer:hover { background: var(--danger); color: white; }
+
+/* Tableaux */
+.table-responsive { overflow-x: auto; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+table th {
+    text-align: left;
+    padding: 15px;
+    background: #fcfcfd;
+    color: var(--text-light);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+table td { padding: 15px; border-bottom: 1px solid #f1f5f9; }
+
+/* Badges */
+.badge {
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.badge-ouverte { background: #e6fffa; color: #047481; }
+.badge-fermee { background: #edf2f7; color: #4a5568; }
+
+.empty-state {
+    text-align: center;
+    padding: 30px;
+    color: var(--text-light);
+}
+
+.empty-state span { font-size: 40px; 
+    display: block; 
+    margin-bottom: 10px; 
+    opacity: 0.3; }

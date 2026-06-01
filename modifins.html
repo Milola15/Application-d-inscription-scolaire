@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Modifier une Inscription</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Form2.css">
+    <style>
+        .input-box.hidden {
+            display: none;
+        }
+        #msg {
+            color: red;
+            font-weight: bold;
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        #msg.success {
+            color: green;
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+        }
+        #msg.error {
+            color: red;
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+        }
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="title">Modifier une Inscription</div>
+
+    <!-- Étape 1 : Rechercher l'élève -->
+    <div id="search-section">
+        <form id="searchForm">
+            <div class="user-details">
+                <div class="input-box">
+                    <span class="details">Matricule de l'élève</span>
+                    <input type="text" id="search_matricule" placeholder="Entrez le matricule" required>
+                </div>
+            </div>
+            <div class="lienbutton">
+                <button type="submit">Rechercher</button>
+            </div>
+        </form>
+        <div id="msg"></div>
+    </div>
+
+    <!-- Étape 2 : Formulaire de modification (masqué au départ) -->
+    <div id="edit-section" style="display: none;">
+        <form action="traitement_modification.php" method="post">
+            <input type="hidden" name="id" id="eleve_id">
+            
+            <div class="user-details">
+                <div class="input-box">
+                    <span class="details">Matricule</span>
+                    <input type="text" name="matricule" id="matricule" readonly>
+                </div>
+
+                <div class="input-box">
+                    <span class="details">Nom</span>
+                    <input type="text" name="nom" id="nom" required>
+                </div>
+
+                <div class="input-box">
+                    <span class="details">Prénom</span>
+                    <input type="text" name="prenom" id="prenom" required>
+                </div>
+
+                <div class="input-box">
+                    <span class="details">Date de naissance</span>
+                    <input type="date" name="date_naissance" id="date_naissance" required>
+                </div>
+
+                <div class="input-box">
+                    <span class="details">Sexe</span>
+                    <select name="sexe" id="sexe" required>
+                        <option value="">-- Choisir --</option>
+                        <option value="F">F</option>
+                        <option value="M">M</option>
+                    </select>
+                </div>
+
+                <div class="input-box">
+                    <span class="details">Numéro Téléphone</span>
+                    <input type="tel" name="telephone" id="telephone" required>
+                </div>
+
+                <div class="input-box">
+                    <span class="details">Niveau</span>
+                    <select name="niveau" id="niveau" required>
+                        <option value="">-- Choisir --</option>
+                        <optgroup label="Primaire">
+                            <option value="Maternelle">Maternelle</option>
+                            <option value="Cp1">CP1</option>
+                            <option value="Cp2">CP2</option>
+                            <option value="CE1">CE1</option>
+                            <option value="CE2">CE2</option>
+                            <option value="CM1">CM1</option>
+                            <option value="CM2">CM2</option>
+                        </optgroup>
+                        <optgroup label="Collège">
+                            <option value="6">6ème</option>
+                            <option value="5">5ème</option>
+                            <option value="4">4ème</option>
+                            <option value="3">3ème</option>
+                        </optgroup>
+                        <optgroup label="Lycée">
+                            <option value="2nde">2nde</option>
+                            <option value="1ere">1ère</option>
+                            <option value="Tle">Terminale</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="input-box" id="statut-box">
+                    <span class="details">Statut <small>(collège/lycée)</small></span>
+                    <select name="statut" id="statut">
+                        <option value="NONE">-- Non applicable --</option>
+                        <option value="AFF">Affecté</option>
+                        <option value="NAFF">Non Affecté</option>
+                    </select>
+                </div>
+
+                <div class="input-box">
+                    <span class="details">Classe</span>
+                    <select name="class_id" id="class_id" required>
+                        <option value="">-- Choisir une classe --</option>
+                    </select>
+                    <input type="hidden" name="classe" id="classe">
+                </div>
+            </div>
+
+            <div class="lienbutton">
+                <button type="submit">Enregistrer les modifications</button>
+                <button type="button" onclick="location.reload()">Annuler</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    const searchForm = document.getElementById('searchForm');
+    const searchSection = document.getElementById('search-section');
+    const editSection = document.getElementById('edit-section');
+    const msg = document.getElementById('msg');
+    const niveau = document.getElementById('niveau');
+    const statutBox = document.getElementById('statut-box');
+    const statut = document.getElementById('statut');
+    const classIdSelect = document.getElementById('class_id');
+    const classeHidden = document.getElementById('classe');
+    function chargerClasses(niveau, selectedClassId, selectedClassName) {
+        classIdSelect.innerHTML = '<option value="">-- Choisir une classe --</option>';
+        if (!niveau) return;
+        fetch('get_classes.php?niveau=' + encodeURIComponent(niveau))
+            .then(r => r.json())
+            .then(data => {
+                if (data.status !== 'ok') return;
+                data.classes.forEach(c => {
+                    const opt = document.createElement('option');
+                    opt.value = c.id;
+                    opt.textContent = c.nom;
+                    if ((selectedClassId && String(c.id) === String(selectedClassId)) || (!selectedClassId && selectedClassName && c.nom === selectedClassName)) {
+                        opt.selected = true;
+                    }
+                    classIdSelect.appendChild(opt);
+                });
+                if (classIdSelect.value) {
+                    classeHidden.value = classIdSelect.options[classIdSelect.selectedIndex].text;
+                }
+            });
+    }
+
+    classIdSelect.addEventListener('change', function() {
+        const label = this.options[this.selectedIndex] ? this.options[this.selectedIndex].text : '';
+        classeHidden.value = label;
+    });
+
+
+    // Niveaux qui nécessitent un statut
+    const niveauxAvecStatut = ['6', '5', '4', '3', '2nde', '1ere', 'Tle'];
+
+    // Rechercher l'élève
+    searchForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const matricule = document.getElementById('search_matricule').value.trim();
+
+        msg.textContent = 'Recherche en cours...';
+        msg.className = '';
+
+        fetch('get_eleve_complet.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: `matricule=${encodeURIComponent(matricule)}`
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (data.status === 'ok') {
+                // Remplir le formulaire avec les données
+                document.getElementById('eleve_id').value = data.id;
+                document.getElementById('matricule').value = data.matricule;
+                document.getElementById('nom').value = data.nom;
+                document.getElementById('prenom').value = data.prenom;
+                document.getElementById('date_naissance').value = data.date_naissance;
+                document.getElementById('sexe').value = data.sexe;
+                document.getElementById('telephone').value = data.telephone;
+                document.getElementById('niveau').value = data.niveau;
+                document.getElementById('statut').value = data.statut;
+                document.getElementById('classe').value = data.classe;
+                chargerClasses(data.niveau, data.class_id, data.classe);
+
+                // Afficher le formulaire de modification
+                editSection.style.display = 'block';
+                msg.textContent = ' Élève trouvé ! Modifiez les informations ci-dessous.';
+                msg.className = 'success';
+
+                // Gérer l'affichage du statut
+                niveau.dispatchEvent(new Event('change'));
+            } else {
+                msg.textContent = ' Aucun élève trouvé avec ce matricule.';
+                msg.className = 'error';
+                editSection.style.display = 'none';
+            }
+        })
+        .catch(err => {
+            msg.textContent = ' Erreur de connexion.';
+            msg.className = 'error';
+            console.error(err);
+        });
+    });
+
+    // Gestion du champ statut selon le niveau
+    niveau.addEventListener('change', function() {
+        const niveauValue = this.value;
+        chargerClasses(niveauValue);
+
+        if (niveauxAvecStatut.includes(niveauValue)) {
+            statutBox.classList.remove('hidden');
+            statut.required = true;
+        } else {
+            statutBox.classList.add('hidden');
+            statut.required = false;
+            statut.value = 'NONE';
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,125 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #5b2d8b 0%, #9f6bff 100%);
+}
+
+.container {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(91, 45, 139, 0.35);
+    padding: 50px 45px;
+    width: 440px;
+    max-width: 90%;
+    text-align: center;
+    animation: fadeUp 0.4s ease;
+}
+
+@keyframes fadeUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* Icône centrale */
+.icon-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7b3fe4, #9f6bff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 25px;
+    box-shadow: 0 8px 20px rgba(123, 63, 228, 0.4);
+}
+
+.icon-circle i {
+    font-size: 32px;
+    color: #fff;
+}
+
+/* Titre */
+.container h1 {
+    font-size: 28px;
+    color: #4b216f;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+/* Description */
+.container p {
+    font-size: 15px;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 35px;
+}
+
+/* Boutons */
+.btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    height: 48px;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.btn-confirm {
+    background: linear-gradient(135deg, #7b3fe4 0%, #9f6bff 100%);
+    color: #fff;
+    border: none;
+}
+
+.btn-confirm:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(123, 63, 228, 0.45);
+}
+
+.btn-cancel {
+    background: transparent;
+    color: #7b3fe4;
+    border: 2px solid #d3c4f3;
+}
+
+.btn-cancel:hover {
+    background: #f2e6ff;
+    border-color: #7b3fe4;
+    transform: translateY(-2px);
+}
+
+/* Texte bas de page */
+.footer-text {
+    margin-top: 30px;
+    font-size: 13px;
+    color: #aaa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+}
+
+.footer-text i {
+    color: #9f6bff;
+    font-size: 14px;
+}
